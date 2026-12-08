@@ -3,23 +3,23 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>吞吞 Nomu — 3D Plush Mood Monster for iPhone</title>
-  <meta name="description" content="Feed your bad moods to an unbothered 3D plush monster. Procedural 10-layer Metal shell fur, guided breathing, and an offline personal emotion museum. Zero accounts, zero subscriptions." />
+  <title>Nomu: 3D Plush Mood Monster (v1.0.1) for iPhone</title>
+  <meta name="description" content="Feed your bad moods to an unbothered 3D plush monster. Procedural 10-layer Metal shell fur, guided breathing, and an offline personal emotion museum. Full English & Chinese UI, zero accounts, zero subscriptions." />
   <meta name="apple-itunes-app" content="app-id=6840250559" />
 
   <!-- Open Graph / Social Preview -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://uy2010cctv.github.io/nomu-site/" />
-  <meta property="og:title" content="吞吞 Nomu — Feed Your Bad Moods to a 3D Plush Monster" />
-  <meta property="og:description" content="4 tactile 3D plush forms, real-time emotion material transformations, guided breathing & gallery posters. 100% offline, zero accounts, no subscriptions." />
+  <meta property="og:title" content="Nomu: 3D Plush Mood Monster — Feed Your Bad Moods Offline" />
+  <meta property="og:description" content="4 tactile 3D plush forms, real-time emotion material transformations, guided breathing & gallery posters. Full English & Chinese UI, 100% offline, no subscriptions." />
   <meta property="og:image" content="https://uy2010cctv.github.io/nomu-site/assets/og-card.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
 
   <!-- Twitter / X Card -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="吞吞 Nomu — Feed Your Bad Moods to a 3D Plush Monster" />
-  <meta name="twitter:description" content="A 3.3MB pure-native iOS 3D plush mood monster with 10-layer Metal shell fur. 100% offline, zero subscriptions." />
+  <meta name="twitter:title" content="Nomu: 3D Plush Mood Monster — Feed Your Bad Moods Offline" />
+  <meta name="twitter:description" content="A 3.3MB pure-native iOS 3D plush mood monster with 10-layer Metal shell fur. Full English & Chinese UI, 100% offline, zero subscriptions." />
   <meta name="twitter:image" content="https://uy2010cctv.github.io/nomu-site/assets/og-card.jpg" />
 
   <link rel="icon" type="image/png" href="./assets/icon.png" />
@@ -338,6 +338,8 @@
     [data-lang] { display: none; }
     html[data-active-lang="en"] [data-lang="en"] { display: block; }
     html[data-active-lang="zh"] [data-lang="zh"] { display: block; }
+    html[data-active-lang="en"] .shots[data-lang="en"],
+    html[data-active-lang="zh"] .shots[data-lang="zh"] { display: grid; }
     html[data-active-lang="en"] span[data-lang="en"],
     html[data-active-lang="zh"] span[data-lang="zh"] { display: inline; }
 
@@ -373,8 +375,8 @@
       <div>
         <div class="eyebrow">
           <span class="dot"></span>
-          <span data-lang="en">Now Live on the App Store · iOS</span>
-          <span data-lang="zh">已正式上架海外 App Store · iOS</span>
+          <span data-lang="en">v1.0.1 Live on the App Store · English & 中文</span>
+          <span data-lang="zh">v1.0.1 已上线海外 App Store · 支持中英双语</span>
         </div>
 
         <h1 data-lang="en">Feed your bad moods to a 3D plush monster.</h1>
@@ -409,7 +411,7 @@
       <div class="phone-stage">
         <div>
           <div class="phone-frame">
-            <video controls playsinline muted loop preload="metadata" poster="./assets/shot1.jpg" src="./demo.mp4"></video>
+            <video id="demoVideo" controls playsinline muted loop preload="metadata" poster="./assets/en_shot1.jpg" src="./demo.mp4"></video>
           </div>
           <div class="video-hint">
             <span data-lang="en">Real iPhone 13 mini screen recording (60s)</span>
@@ -470,7 +472,13 @@
         <span data-lang="en">No pre-rendered videos. Every strand of fur, crumb, and breathing vortex runs live at 60fps on-device.</span>
         <span data-lang="zh">零预渲染贴图，每一根毛绒、碎屑与呼吸风场均在端侧 60fps 实时生成。</span>
       </p>
-      <div class="shots">
+      <div class="shots" data-lang="en">
+        <div class="shot"><img src="./assets/en_shot1.jpg" alt="Nomu Lop-Ear English UI stage" loading="lazy" /></div>
+        <div class="shot"><img src="./assets/en_shot2.jpg" alt="Nomu Furball Tank English UI" loading="lazy" /></div>
+        <div class="shot"><img src="./assets/en_shot3.jpg" alt="Nomu Crackled Porcelain Imp Anger form" loading="lazy" /></div>
+        <div class="shot"><img src="./assets/en_shot4.jpg" alt="Nomu Translucent Sapphire Jelly Down form" loading="lazy" /></div>
+      </div>
+      <div class="shots" data-lang="zh">
         <div class="shot"><img src="./assets/shot1.jpg" alt="Nomu main 3D plush stage" loading="lazy" /></div>
         <div class="shot"><img src="./assets/shot2.jpg" alt="Nomu collectible form B" loading="lazy" /></div>
         <div class="shot"><img src="./assets/shot3.jpg" alt="Nomu abstract emotion transformation" loading="lazy" /></div>
@@ -511,6 +519,8 @@
         root.lang = lang === 'zh' ? 'zh-CN' : 'en';
         const btn = document.getElementById('langBtn');
         if (btn) btn.textContent = lang === 'zh' ? 'English' : '简体中文';
+        const vid = document.getElementById('demoVideo');
+        if (vid) vid.poster = lang === 'zh' ? './assets/shot1.jpg' : './assets/en_shot1.jpg';
       }
       apply(active);
       document.getElementById('langBtn').addEventListener('click', function () {
